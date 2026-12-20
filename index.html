@@ -12,29 +12,28 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap">
   <link rel="preload" href="assets/fonts/otutome_font.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- CSS（リセット → ライブラリ → 土台 → 各セクション） -->
   <link rel="stylesheet" href="assets/styles/normalize.css">
   <link rel="stylesheet" href="assets/styles/splide.min.css">
   <link rel="stylesheet" href="assets/styles/base.css">
   <link rel="stylesheet" href="assets/styles/style.css">
 
-  <!-- JavaScript -->
+
   <script src="assets/scripts/splide.min.js" defer></script>
   <script src="assets/scripts/main.js" defer></script>
   <script src="assets/scripts/idle_time.js" defer></script>
 </head>
 <body>
 
-  <!-- 共通SVGパーツ（画面には表示されない） -->
+
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-arrow" viewBox="0 0 18 12"><path d="M0 6H16M11 1.5 16 6 11 10.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-      <!-- 店舗カード：手描き風の輪郭 -->
+  
       <clipPath id="clip-shop" clipPathUnits="objectBoundingBox"><path d="M.004 .13C.01 .06 .03 .035 .08 .025C.3 -.008 .7 -.002 .94 .03C.975 .036 .985 .06 .988 .12L.993 .2 .99 .26 .997 .34 .994 .42 1 .5 .995 .58 .999 .66 .993 .74 .996 .82 .988 .88C.982 .95 .97 .965 .93 .97C.65 1.005 .35 1.004 .09 .985C.03 .975 .012 .95 .006 .88C-.002 .65 .008 .35 .004 .13Z"/></clipPath>
     </defs>
   </svg>
 
-  <!-- ==================== ヘッダー ==================== -->
+
   <header class="header" id="top">
     <div class="header__inner">
       <svg class="header__noren" viewBox="0 0 1180 88" preserveAspectRatio="none" aria-hidden="true">
@@ -71,7 +70,7 @@
     </div>
   </header>
 
-  <!-- スクロールするとヘッダーの代わりについてくる丸アイコン -->
+
   <div class="follow">
     <button class="follow__button" type="button" aria-expanded="false" aria-controls="follow-nav" aria-label="メニュー">
       <span class="follow__icon" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -95,12 +94,12 @@
 
   <main>
 
-    <!-- ==================== ファーストビュー ==================== -->
+   
     <section class="fv">
       <h1 class="visually-hidden">みちのく屋 東北の美味しい体験を名古屋で。</h1>
       <div class="fv__visual"><div class="media fv__photo"><img src="assets/images/cooking_01.JPG" alt="刺身、牡蠣、唐揚げなど東北の料理が並ぶ食卓" width="1824" height="1824"></div></div>
       <div class="fv__find">
-        <!-- 魚ボタンと「店舗を探す」はGoogleマップを別タブで開く -->
+  
         <a class="fv__find-label" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E5%B1%8B%20%E5%90%8D%E5%8F%A4%E5%B1%8B" target="_blank" rel="noopener"><img src="assets/images/map_maker.webp" alt="" width="36" height="36">店舗を探す</a>
         <ul class="fv__find-list">
             <li><a class="fish-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E5%B1%8B%20%E5%AF%BF%E5%8F%B8%E5%BA%97%20%E5%A4%A7%E9%A0%88&amp;query_place_id=ChIJ0_4AX853A2ARNMvS1FXoBOs" target="_blank" rel="noopener"><img src="assets/images/shop1.webp" alt="寿司をGoogleマップで見る" width="312" height="121"></a></li>
@@ -111,7 +110,7 @@
       </div>
     </section>
 
-    <!-- ==================== お知らせ ==================== -->
+  
     <section class="news wave" id="news">
       <div class="news__inner">
         <div class="news__head">
@@ -126,7 +125,7 @@
       </div>
     </section>
 
-    <!-- ==================== みちのく屋について ==================== -->
+ 
     <section class="about" id="about">
       <div class="about__inner">
         <div class="media about__tuna"><img src="assets/images/maguro.webp" alt="" width="579" height="436" loading="lazy"></div>
@@ -141,7 +140,7 @@
       </div>
     </section>
 
-    <!-- ==================== 東北の地酒 ==================== -->
+  
     <section class="sake wave" id="sake">
       <div class="sake__inner">
         <ul class="sake__list">
@@ -157,7 +156,7 @@
       </div>
     </section>
 
-    <!-- ==================== 東北料理 ==================== -->
+  
     <section class="cuisine wave" id="cuisine">
       <h2 class="cuisine__title"><span>みちのく屋で味わえる<br>東北料理</span></h2>
       <div class="splide cuisine__slider js-cuisine" aria-label="東北料理の一覧">
@@ -276,7 +275,7 @@
       </div>
     </section>
 
-    <!-- ==================== 日替わりメニュー ==================== -->
+
     <section class="daily" id="daily">
       <div class="daily__box">
         <div class="daily__board">
@@ -299,7 +298,7 @@
       </div>
     </section>
 
-    <!-- ==================== 店舗一覧 ==================== -->
+
     <section class="shops" id="shops">
       <img class="shops__wave" src="assets/images/nami.svg" alt="" width="2878" height="385">
       <h2 class="shops__title"><img src="assets/images/shop_title.webp" alt="店舗一覧" width="852" height="290" loading="lazy"></h2>
@@ -352,7 +351,7 @@
       </div>
     </section>
 
-    <!-- ==================== 会社情報 ==================== -->
+
     <section class="company wave wave--large" id="company">
       <div class="company__inner">
         <h2 class="company__title underline">会社情報</h2>
@@ -376,7 +375,7 @@
       </div>
     </section>
 
-    <!-- ==================== お問い合わせ ==================== -->
+
     <section class="contact wave wave--large" id="contact">
       <h2 class="contact__title underline">お問い合わせ</h2>
       <p class="contact__lead">ご予約は各店舗から承っています。</p>
@@ -391,7 +390,7 @@
 
   </main>
 
-  <!-- ==================== フッター ==================== -->
+
   <footer class="footer wave">
     <div class="footer__inner">
       <div class="footer__company">
