@@ -1,27 +1,411 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WCB cafe</title>
-     <meta name="description" content="ブレンドコーヒーとヘルシーなオーガニックフードを提供するカフェ。">
-    <!-- //CSSの読み込み -->
-    <!-- リセットcss -->
-    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
-    <!-- ノーマライズ -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みちのく屋</title>
+  <meta name="description" content="東北の美味しい体験を名古屋で。三陸の新鮮な魚介と郷土料理、蔵元直送の地酒を楽しめる「みちのく屋」のコーポレートサイトです。">
 
-    <!-- フォント -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap">
+  <link rel="preload" href="assets/fonts/otutome_font.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- CSS（リセット → ライブラリ → 土台 → 各セクション） -->
+  <link rel="stylesheet" href="assets/styles/normalize.css">
+  <link rel="stylesheet" href="assets/styles/splide.min.css">
+  <link rel="stylesheet" href="assets/styles/base.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <link  rel="stylesheet" href="assets/styles/style.css">
-    
+  <!-- JavaScript -->
+  <script src="assets/scripts/splide.min.js" defer></script>
+  <script src="assets/scripts/main.js" defer></script>
+  <script src="assets/scripts/idle_time.js" defer></script>
 </head>
 <body>
-    <h1>Comming soon...</h1>
+
+  <!-- 共通SVGパーツ（画面には表示されない） -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 18 12"><path d="M0 6H16M11 1.5 16 6 11 10.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <!-- 店舗カード：手描き風の輪郭 -->
+      <clipPath id="clip-shop" clipPathUnits="objectBoundingBox"><path d="M.004 .13C.01 .06 .03 .035 .08 .025C.3 -.008 .7 -.002 .94 .03C.975 .036 .985 .06 .988 .12L.993 .2 .99 .26 .997 .34 .994 .42 1 .5 .995 .58 .999 .66 .993 .74 .996 .82 .988 .88C.982 .95 .97 .965 .93 .97C.65 1.005 .35 1.004 .09 .985C.03 .975 .012 .95 .006 .88C-.002 .65 .008 .35 .004 .13Z"/></clipPath>
+    </defs>
+  </svg>
+
+  <!-- ==================== ヘッダー ==================== -->
+  <header class="header" id="top">
+    <div class="header__inner">
+      <svg class="header__noren" viewBox="0 0 1180 88" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-1 -2H1181V86C1127 83 1078 88 1024 85L1020 0 1016 85C952 86 893 84 829 86L825 0 821 86C769 83 721 88 669 85L665 0 661 85C611 86 564 84 514 86L510 0 506 86C454 83 406 88 354 85L350 0 346 85C297 86 253 84 204 86L200 0 196 86C131 88 65 82 -1 85Z"/>
+      </svg>
+      <a class="header__logo" href="#top"><div class="media media--logo"><img src="assets/images/logo.webp" alt="みちのく屋" width="322" height="322"></div></a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニュー"><span></span><span></span><span></span></button>
+      <nav class="nav" id="global-nav" aria-label="メインメニュー">
+        <ul class="nav__list">
+          <li class="nav__item nav__item--sub">
+            <button class="nav__link" type="button" aria-expanded="false" aria-controls="sub-nav">ホーム<i class="nav__caret" aria-hidden="true"></i></button>
+            <ul class="nav__sub" id="sub-nav">
+              <li><a href="#about">みちのく屋について</a></li>
+              <li><a href="#sake">東北の地酒</a></li>
+              <li><a href="#cuisine">東北料理</a></li>
+              <li><a href="#daily">日替わりメニュー</a></li>
+            </ul>
+          </li>
+          <li class="nav__item nav__item--sub">
+            <button class="nav__link" type="button" aria-expanded="false" aria-controls="sub-nav-shops">店舗情報<i class="nav__caret" aria-hidden="true"></i></button>
+            <ul class="nav__sub" id="sub-nav-shops">
+              <li><a href="#shop-sushi">寿司</a></li>
+              <li><a href="#shop-sakaya">酒店</a></li>
+              <li><a href="#shop-kanayama">酒店 金山</a></li>
+              <li><a href="#shop-guesthouse">ゲストハウス</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="#news">お知らせ</a></li>
+          <li class="nav__item"><a class="nav__link" href="#company">会社情報</a></li>
+          <li class="nav__item"><a class="nav__link" href="#contact">お問い合わせ</a></li>
+          <li class="nav__item nav__item--insta"><a class="nav__link insta-link" href="#"><img src="assets/images/instagram.webp" alt="" width="52" height="52">Instagram</a></li><!-- TODO: InstagramのURL -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- スクロールするとヘッダーの代わりについてくる丸アイコン -->
+  <div class="follow">
+    <button class="follow__button" type="button" aria-expanded="false" aria-controls="follow-nav" aria-label="メニュー">
+      <span class="follow__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="follow__label" aria-hidden="true">メニュー</span>
+    </button>
+    <nav class="follow__nav" id="follow-nav" aria-label="追従メニュー">
+      <ul>
+        <li><a href="#top">トップへ戻る</a></li>
+        <li><a href="#about">みちのく屋について</a></li>
+        <li><a href="#sake">東北の地酒</a></li>
+        <li><a href="#cuisine">東北料理</a></li>
+        <li><a href="#daily">日替わりメニュー</a></li>
+        <li><a href="#shops">店舗情報</a></li>
+        <li><a href="#news">お知らせ</a></li>
+        <li><a href="#company">会社情報</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+        <li><a class="insta-link" href="#"><img src="assets/images/instagram.webp" alt="" width="52" height="52">Instagram</a></li><!-- TODO: InstagramのURL -->
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ==================== ファーストビュー ==================== -->
+    <section class="fv">
+      <h1 class="visually-hidden">みちのく屋 東北の美味しい体験を名古屋で。</h1>
+      <div class="fv__visual"><div class="media fv__photo"><img src="assets/images/cooking_01.JPG" alt="刺身、牡蠣、唐揚げなど東北の料理が並ぶ食卓" width="1824" height="1824"></div></div>
+      <div class="fv__find">
+        <!-- 魚ボタンと「店舗を探す」はGoogleマップを別タブで開く -->
+        <a class="fv__find-label" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E5%B1%8B%20%E5%90%8D%E5%8F%A4%E5%B1%8B" target="_blank" rel="noopener"><img src="assets/images/map_maker.webp" alt="" width="36" height="36">店舗を探す</a>
+        <ul class="fv__find-list">
+            <li><a class="fish-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E5%B1%8B%20%E5%AF%BF%E5%8F%B8%E5%BA%97%20%E5%A4%A7%E9%A0%88&amp;query_place_id=ChIJ0_4AX853A2ARNMvS1FXoBOs" target="_blank" rel="noopener"><img src="assets/images/shop1.webp" alt="寿司をGoogleマップで見る" width="312" height="121"></a></li>
+            <li><a class="fish-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E5%B1%8B%20%E9%85%92%E5%BA%97%20%E5%A4%A7%E9%A0%88&amp;query_place_id=ChIJWwFio8twA2AR9Z8DyY-lg9A" target="_blank" rel="noopener"><img src="assets/images/shop2.webp" alt="酒店をGoogleマップで見る" width="312" height="121"></a></li>
+            <li><a class="fish-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E5%B1%8B%20%E9%85%92%E5%BA%97%20%E9%87%91%E5%B1%B1&amp;query_place_id=ChIJ5xKCFtx3A2AR3Uu69chVbm0" target="_blank" rel="noopener"><img src="assets/images/shop3.webp" alt="酒店 金山をGoogleマップで見る" width="312" height="121"></a></li>
+            <li><a class="fish-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%82%AB%E3%82%A8%E3%82%B2%E3%82%B9%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%20%E5%90%8D%E5%8F%A4%E5%B1%8B&amp;query_place_id=ChIJ036GLpBxA2ARlDiqygPEnP8" target="_blank" rel="noopener"><img src="assets/images/shop4.webp" alt="ゲストハウスをGoogleマップで見る" width="364" height="128"></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== お知らせ ==================== -->
+    <section class="news wave" id="news">
+      <div class="news__inner">
+        <div class="news__head">
+          <h2 class="news__title">お知らせ</h2>
+          <a class="news__more" href="#">一覧はこちら</a><!-- TODO: お知らせ一覧ページURL -->
+        </div>
+        <ul class="news__list">
+            <li><a href="#"><time datetime="2026-10-30">2026.10.30</time><span>今週の日替わりメニューです！</span></a></li>
+            <li><a href="#"><time datetime="2026-10-27">2026.10.27</time><span>冬酒がもうすぐ解禁されます！</span></a></li>
+            <li><a href="#"><time datetime="2026-10-25">2026.10.25</time><span>金山店の冬コースが解禁！</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== みちのく屋について ==================== -->
+    <section class="about" id="about">
+      <div class="about__inner">
+        <div class="media about__tuna"><img src="assets/images/maguro.webp" alt="" width="579" height="436" loading="lazy"></div>
+        <h2 class="about__label"><img src="assets/images/title.webp" alt="みちのく屋について" width="237" height="1030" loading="lazy"></h2>
+        <p class="about__copy"><span><em>東北</em>の</span><span>美味しい体験を</span><span>名古屋で。</span></p>
+        <div class="media about__photo1"><img src="assets/images/main_img_01.webp" alt="東北の地酒と小鉢料理" width="1169" height="616" loading="lazy"></div>
+        <div class="media about__photo2"><img src="assets/images/main_img_02.webp" alt="殻付きの生牡蠣" width="1170" height="804" loading="lazy"></div>
+        <p class="about__text1"><span class="about__text-sea">三陸の豊かな海が育んだ新鮮な魚介と、素材の旨みを活かした伝統の郷土料理。</span><span class="about__text-sake">そして、現地蔵元から直接届くこだわりの地酒。</span></p>
+        <p class="about__text2">「みちのく屋」では、東北各地の旬の恵みと職人の技で、心満たされるひとときをお届けいたします。<br>名古屋にいながら、まるでみちのくを旅するように心ゆくまでご堪能ください。</p>
+        <div class="media about__photo3"><img src="assets/images/main_img_03.webp" alt="旬の刺身の盛り合わせ" width="1304" height="922" loading="lazy"></div>
+        <div class="media about__oyster"><img src="assets/images/kaki.webp" alt="" width="448" height="354" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 東北の地酒 ==================== -->
+    <section class="sake wave" id="sake">
+      <div class="sake__inner">
+        <ul class="sake__list">
+            <li><div class="media sake__photo"><img src="assets/images/sake_01.webp" alt="大七 純米生酛の一升瓶" width="314" height="806" loading="lazy"></div></li>
+            <li><div class="media sake__photo"><img src="assets/images/sake_02.webp" alt="浦霞の一升瓶" width="314" height="806" loading="lazy"></div></li>
+            <li><div class="media sake__photo"><img src="assets/images/sake_03.webp" alt="両関 純米酒の一升瓶" width="314" height="806" loading="lazy"></div></li>
+            <li><div class="media sake__photo"><img src="assets/images/sake_04.webp" alt="一ノ蔵 特別純米酒 辛口の一升瓶" width="314" height="806" loading="lazy"></div></li>
+        </ul>
+        <div class="sake__body">
+          <h2 class="sake__title">東北の地酒も楽しめる！</h2>
+          <p>宮城・岩手・秋田・山形・福島・青森から届いた選りすぐりの日本酒をご用意しています。すっきり辛口から華やかな香りまでさまざま。お好みやその日の料理に合わせて、ぜひお試しください！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 東北料理 ==================== -->
+    <section class="cuisine wave" id="cuisine">
+      <h2 class="cuisine__title"><span>みちのく屋で味わえる<br>東北料理</span></h2>
+      <div class="splide cuisine__slider js-cuisine" aria-label="東北料理の一覧">
+        <div class="splide__track">
+          <ul class="splide__list">
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_09.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">牡蠣</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_12.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">牛タンソーセージ</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_08.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">ホヤ</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_16.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">東北料理と地酒</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_11.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">牛タン</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_07.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">しそ巻き</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_02.JPG" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">刺身と生牡蠣</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_13.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">笹かまぼこ</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_17.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">唐揚げ</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_18.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">一品料理と地酒</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_14.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">刺身盛り合わせ</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_10.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">生牡蠣</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_05.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">いぶりがっこ</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_19.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">一品料理と地酒</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_03.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">刺身盛り合わせ</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_04.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">人参</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_15.JPG" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">刺身と生牡蠣</figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="dish">
+                  <div class="dish__frame"><div class="media dish__photo"><img src="assets/images/cooking_06.webp" alt="" width="371" height="371" loading="lazy"></div></div>
+                  <figcaption class="dish__name">うずら卵</figcaption>
+                </figure>
+              </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 日替わりメニュー ==================== -->
+    <section class="daily" id="daily">
+      <div class="daily__box">
+        <div class="daily__board">
+          <div class="splide js-daily" aria-label="日替わりメニューの写真">
+            <div class="splide__track">
+              <ul class="splide__list">
+                <li class="splide__slide"><div class="media daily__photo"><img src="assets/images/menu_01.webp" alt="手書きの日替わりメニュー 1枚目" width="975" height="674" loading="lazy"></div></li>
+                <li class="splide__slide"><div class="media daily__photo"><img src="assets/images/menu_02.webp" alt="手書きの日替わりメニュー 2枚目" width="1023" height="746" loading="lazy"></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="daily__body">
+          <h2 class="daily__title">豊富な日替わりメニュー</h2>
+          <p class="daily__text">新鮮なお刺身・一品もの・焼き魚など豊富な日替わりメニューが、みちのく屋でのお食事をさらに彩ります。季節によって変わる旬の料理や名古屋ではあまり食べられない珍味など、限定の品をお楽しみください！</p>
+          <p class="daily__note">品書きは定期的にインスタで更新しております！</p>
+          <a class="btn-follow" href="#"><img src="assets/images/instagram.webp" alt="" width="52" height="52">FOLLOW ME!<i aria-hidden="true"></i></a><!-- TODO: InstagramのURL -->
+        </div>
+        <div class="media daily__octopus"><img src="assets/images/tako.webp" alt="" width="576" height="450" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 店舗一覧 ==================== -->
+    <section class="shops" id="shops">
+      <img class="shops__wave" src="assets/images/nami.svg" alt="" width="2878" height="385">
+      <h2 class="shops__title"><img src="assets/images/shop_title.webp" alt="店舗一覧" width="852" height="290" loading="lazy"></h2>
+      <ul class="shops__list">
+          <li class="shop" id="shop-sushi">
+            <div class="media shop__photo"><img src="assets/images/shop_sushi.webp" alt="寿司店の外観" width="1198" height="732" loading="lazy"></div>
+            <div class="shop__body">
+              <h3 class="shop__name underline">寿司店</h3>
+              <p class="shop__text">東北直送の旬魚とこだわりのシャリ。熟練の職人が握る極上のお寿司を堪能しよう。</p>
+              <p class="shop__access"><strong>大須観音駅</strong> 徒歩3分</p>
+              <a class="btn-reserve" href="https://www.hotpepper.jp/strJ003474300/" target="_blank" rel="noopener">ホットペッパーで予約<img class="icon-ext" src="assets/images/External.webp" alt="" width="48" height="48"></a>
+            </div>
+          </li>
+          <li class="shop" id="shop-kanayama">
+            <div class="media shop__photo"><img src="assets/images/shop_kanayama.webp" alt="酒店 金山の外観" width="1264" height="644" loading="lazy"></div>
+            <div class="shop__body">
+              <h3 class="shop__name underline">酒店 金山</h3>
+              <p class="shop__text">賑やかな店内で、三陸の海鮮と豊富な地酒を味わえるお店。</p>
+              <p class="shop__access"><strong>金山駅</strong> 徒歩3分</p>
+              <a class="btn-reserve" href="https://www.hotpepper.jp/strJ003432885/" target="_blank" rel="noopener">ホットペッパーで予約<img class="icon-ext" src="assets/images/External.webp" alt="" width="48" height="48"></a>
+            </div>
+          </li>
+          <li class="shop" id="shop-sakaya">
+            <div class="media shop__photo"><img src="assets/images/shop_sake.webp" alt="酒店の外観" width="1198" height="644" loading="lazy"></div>
+            <div class="shop__body">
+              <h3 class="shop__name underline">酒店</h3>
+              <p class="shop__text">みちのくの地酒と旬の旨いものが揃う大衆居酒屋。仕事帰りの一杯にも。</p>
+              <p class="shop__access"><strong>上前津駅</strong> 徒歩5分</p>
+              <a class="btn-reserve" href="tel:080-9811-7105">電話:080-9811-7105</a>
+            </div>
+          </li>
+          <li class="shop" id="shop-guesthouse">
+            <div class="media shop__photo"><img src="assets/images/shop_gesthouse.webp" alt="サカエゲストハウスの外観" width="1283" height="644" loading="lazy"></div>
+            <div class="shop__body">
+              <h3 class="shop__name underline">サカエゲストハウス</h3>
+              <p class="shop__text">栄の中心で旅人と地域を繋ぐゲストハウス。1階では美味しいお酒も楽しめます。</p>
+              <p class="shop__access"><strong>矢場町駅</strong> 徒歩5分</p>
+              <a class="btn-reserve btn-reserve--navy" href="https://www.booking.com/hotel/jp/sakaegesutohausu.ja.html" target="_blank" rel="noopener">Booking.comで予約<img class="icon-ext" src="assets/images/External.webp" alt="" width="48" height="48"></a>
+            </div>
+          </li>
+      </ul>
+
+      <div class="area" id="area">
+        <div class="media area__map"><img src="assets/images/map.webp" alt="エリアマップ。寿司店は大須観音駅、酒店は上前津駅、酒店 金山は金山駅、サカエゲストハウスは矢場町駅の近くです。" width="1250" height="904" loading="lazy"></div>
+        <div class="area__body">
+          <h2 class="area__title">〜エリアマップ〜</h2>
+          <p>名古屋の中心エリア（栄・大須・金山）に4店舗を展開しています。お仕事帰りやショッピングの合間、観光の拠点にもぴったり。お近くの「みちのく屋」へお気軽にお立ち寄りください。</p>
+          <a class="btn-area" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E5%B1%8B%20%E5%90%8D%E5%8F%A4%E5%B1%8B" target="_blank" rel="noopener">近くの店舗を探す<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 会社情報 ==================== -->
+    <section class="company wave wave--large" id="company">
+      <div class="company__inner">
+        <h2 class="company__title underline">会社情報</h2>
+        <div class="company__cols">
+          <div class="company__philosophy" id="philosophy">
+            <h3>企業理念</h3>
+            <p class="company__lead">東北の美味しい体験を<br>名古屋で</p>
+            <p>東北6県の豊かな風土が育んだ旬の食材と地酒を、産地から直送でお届けしています。一杯のお酒や一皿の料理を通じて、生産者の想いとお客様の笑顔が繋がる場所をつくり続けます。</p>
+          </div>
+          <dl class="company__table">
+            <div><dt>会社名</dt><dd>株式会社みちのく屋</dd></div>
+            <div><dt>設立</dt><dd>2011年8月</dd></div>
+            <div><dt>代表者</dt><dd>代表取締役 若林 隆之</dd></div>
+            <div><dt>所在地</dt><dd>〒460-0011 愛知県名古屋市中区大須3丁目34番11号</dd></div>
+            <div><dt>事業内容</dt><dd>居酒屋・寿司店・ゲストハウスの運営</dd></div>
+            <div><dt>店舗</dt><dd>酒店 / 寿司店 / 酒店 金山 / サカエゲストハウス</dd></div>
+          </dl>
+        </div>
+        <a class="btn-company" href="#">会社概要<i aria-hidden="true"></i></a><!-- TODO: 会社概要ページURL -->
+        <div class="media company__tai"><img src="assets/images/tai.webp" alt="" width="701" height="552" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ==================== お問い合わせ ==================== -->
+    <section class="contact wave wave--large" id="contact">
+      <h2 class="contact__title underline">お問い合わせ</h2>
+      <p class="contact__lead">ご予約は各店舗から承っています。</p>
+      <ul class="contact__list">
+        <li><a href="https://www.hotpepper.jp/strJ003474300/" target="_blank" rel="noopener"><strong>寿司店</strong>ホットペッパーで予約</a></li>
+        <li><a href="tel:080-9811-7105"><strong>酒店</strong>電話:080-9811-7105</a></li>
+        <li><a href="https://www.hotpepper.jp/strJ003432885/" target="_blank" rel="noopener"><strong>酒店 金山</strong>ホットペッパーで予約</a></li>
+        <li><a class="is-navy" href="https://www.booking.com/hotel/jp/sakaegesutohausu.ja.html" target="_blank" rel="noopener"><strong>サカエゲストハウス</strong>Booking.comで予約</a></li>
+      </ul>
+      <a class="contact__other" href="#">その他お問い合わせはこちらから</a><!-- TODO: お問い合わせフォームURL -->
+    </section>
+
+  </main>
+
+  <!-- ==================== フッター ==================== -->
+  <footer class="footer wave">
+    <div class="footer__inner">
+      <div class="footer__company">
+        <div class="media media--logo footer__logo"><img src="assets/images/logo.webp" alt="みちのく屋" width="322" height="322" loading="lazy"></div>
+        <address>株式会社みちのく屋<br>〒460-0011 愛知県名古屋市中区大須3丁目34番11号</address>
+      </div>
+      <nav class="footer__nav" aria-label="フッターメニュー">
+        <div><h2>店舗</h2><ul><li><a href="#shop-sushi">寿司店</a></li><li><a href="#shop-sakaya">酒店</a></li><li><a href="#shop-kanayama">酒店 金山</a></li><li><a href="#shop-guesthouse">サカエゲストハウス</a></li></ul></div>
+        <div><h2>会社情報</h2><ul><li><a href="#philosophy">企業理念</a></li><li><a href="#company">会社概要</a></li><li><a href="#">会社沿革</a></li></ul></div>
+        <div><h2>その他</h2><ul><li><a href="#news">お知らせ</a></li><li><a href="#contact">お問い合わせ</a></li><li><a href="#">Instagram</a></li></ul></div>
+      </nav>
+      <p class="footer__copy"><small>&copy; 株式会社みちのく屋 All rights reserved.</small></p>
+    </div>
+  </footer>
 
 </body>
 </html>
